@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BANDAR80 - Dashboard Prediksi Bola</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+--primary: #000000;
+--secondary: #333333;
+--accent: #1E90FF;
+--accent-light: #87CEEB;
+--dark: #0a0f2d;
+--light: #f8f9fa;
+--success: #28a745;
+--danger: #dc3545;
+--warning: #ffc107;
+--info: #17a2b8;
+--ocean-blue: #1E3A8A;
+--ocean-light: #3B82F6;
+}
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Poppins', sans-serif;
+}
+body {
+background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+color: var(--light);
+min-height: 100vh;
+padding: 0;
+margin: 0;
+background-attachment: fixed;
+overflow-x: hidden;
+}
+/* Header Styles */
+.header {
+background: linear-gradient(90deg, #000000 0%, var(--ocean-blue) 50%, #000000 100%);
+padding: 15px 0;
+box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+position: sticky;
+top: 0;
+z-index: 1000;
+border-bottom: 2px solid var(--accent);
+}
+.container {
+max-width: 1200px;
+margin: 0 auto;
+padding: 0 20px;
+}
+.header-content {
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+.logo {
+display: flex;
+align-items: center;
+}
+.logo h1 {
+font-size: 2rem;
+font-weight: 700;
+color: var(--accent);
+text-shadow: 0 0 10px rgba(30, 144, 255, 0.5);
+margin: 0;
+}
+.logo span {
+color: var(--light);
+font-weight: 300;
+}
+/* Sidebar */
+.sidebar {
+width: 250px;
+height: 100vh;
+background-color: #000000;
+position: fixed;
+top: 0;
+left: 0;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: flex-start;
+padding-top: 100px;
+box-shadow: 3px 0 10px rgba(0, 0, 0, 0.1);
+transition: all 0.3s ease;
+z-index: 900;
+border-right: 1px solid var(--accent);
+}
+.sidebar .logo-sidebar h2 {
+color: var(--accent);
+margin-bottom: 40px;
+font-size: 24px;
+font-weight: 600;
+text-shadow: 0 0 10px rgba(30, 144, 255, 0.5);
+}
+.sidebar nav ul {
+list-style: none;
+padding: 0;
+width: 100%;
+}
+.sidebar nav ul li {
+width: 100%;
+margin-bottom: 10px;
+}
+.sidebar .menu-item {
+color: var(--light);
+text-decoration: none;
+font-size: 18px;
+display: flex;
+align-items: center;
+transition: all 0.3s ease;
+padding: 15px 20px;
+width: 100%;
+border-left: 5px solid transparent;
+}
+.sidebar .menu-item:hover, .sidebar .menu-item.active {
+color: var(--accent);
+background-color: rgba(30, 144, 255, 0.1);
+border-left: 5px solid var(--accent);
+padding-left: 25px;
+}
+.sidebar .menu-item i {
+margin-right: 15px;
+font-size: 20px;
+}
+/* Content Area */
+.content {
+margin-left: 250px;
+padding: 30px;
+transition: margin-left 0.3s ease;
+}
+.section {
+background: linear-gradient(135deg, rgba(0, 0, 0, 0.8) 0%, rgba(51, 51, 51, 0.8) 100%);
+padding: 25px;
+border-radius: 15px;
+box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+margin-bottom: 30px;
+border: 1px solid var(--accent);
+}
+.section h2 {
+font-size: 28px;
+color: var(--accent);
+margin-bottom: 20px;
+text-shadow: 0 0 10px rgba(30, 144, 255, 0.3);
+}
+.section p {
+font-size: 16px;
+color: var(--secondary);
+line-height: 1.6;
+}
+/* Dashboard Cards */
+.dashboard-cards {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 20px;
+margin-top: 20px;
+}
+.card {
+background: linear-gradient(135deg, rgba(0, 0, 0, 0.8) 0%, rgba(51, 51, 51, 0.8) 100%);
+border-radius: 10px;
+padding: 20px;
+text-align: center;
+box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+transition: transform 0.3s ease;
+border: 1px solid var(--accent);
+}
+.card:hover {
+transform: translateY(-5px);
+box-shadow: 0 8px 25px rgba(30, 144, 255, 0.3);
+}
+.card i {
+font-size: 40px;
+color: var(--accent);
+margin-bottom: 15px;
+}
+.card h3 {
+font-size: 18px;
+color: var(--light);
+margin-bottom: 10px;
+}
+.card p {
+font-size: 24px;
+font-weight: 700;
+color: var(--accent);
+}
+/* Banner Slider Styles */
+.banner-slider-container {
+margin-top: 30px;
+background: rgba(0, 0, 0, 0.7);
+border-radius: 15px;
+padding: 20px;
+border: 1px solid var(--accent);
+box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+position: relative;
+overflow: hidden;
+}
+.banner-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 15px;
+padding-bottom: 10px;
+border-bottom: 2px solid var(--accent);
+}
+.banner-title {
+font-size: 24px;
+color: var(--accent);
+font-weight: 700;
+text-shadow: 0 0 10px rgba(30, 144, 255, 0.3);
+}
+.banner-slider {
+position: relative;
+width: 100%;
+height: 400px;
+overflow: hidden;
+border-radius: 10px;
+}
+.banner-slides {
+display: flex;
+width: 500%;
+height: 100%;
+transition: transform 0.8s ease-in-out;
+}
+.banner-slide {
+width: 20%;
+height: 100%;
+position: relative;
+}
+.banner-slide img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+border-radius: 10px;
+}
+.banner-nav {
+position: absolute;
+top: 50%;
+transform: translateY(-50%);
+width: 100%;
+display: flex;
+justify-content: space-between;
+padding: 0 20px;
+z-index: 10;
+}
+.banner-nav-btn {
+background: rgba(0, 0, 0, 0.7);
+color: var(--accent);
+border: 1px solid var(--accent);
+width: 50px;
+height: 50px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+font-size: 20px;
+transition: all 0.3s ease;
+box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+.banner-nav-btn:hover {
+background: rgba(30, 144, 255, 0.2);
+box-shadow: 0 0 15px rgba(30, 144, 255, 0.7);
+}
+.banner-dots {
+position: absolute;
+bottom: 20px;
+left: 50%;
+transform: translateX(-50%);
+display: flex;
+gap: 10px;
+z-index: 10;
+}
+.banner-dot {
+width: 12px;
+height: 12px;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.5);
+cursor: pointer;
+transition: all 0.3s ease;
+}
+.banner-dot.active {
+background: var(--accent);
+box-shadow: 0 0 10px rgba(30, 144, 255, 0.7);
+}
+/* Form Styles */
+.form-container {
+background: rgba(0, 0, 0, 0.6);
+padding: 25px;
+border-radius: 10px;
+margin-top: 20px;
+border: 1px solid var(--accent);
+}
+.form-container textarea {
+width: 100%;
+padding: 15px;
+margin: 10px 0;
+border: 1px solid var(--accent);
+border-radius: 5px;
+font-size: 16px;
+min-height: 200px;
+background-color: rgba(51, 51, 51, 0.7);
+color: var(--light);
+resize: vertical;
+}
+.form-container textarea:focus {
+outline: none;
+border-color: var(--secondary);
+box-shadow: 0 0 10px rgba(30, 144, 255, 0.5);
+}
+/* Button Styles */
+.btn-group {
+display: flex;
+gap: 15px;
+margin-top: 20px;
+flex-wrap: wrap;
+}
+.btn {
+padding: 12px 25px;
+border: none;
+border-radius: 50px;
+cursor: pointer;
+font-weight: 600;
+display: flex;
+align-items: center;
+gap: 8px;
+transition: all 0.3s ease;
+}
+.btn-primary {
+background: linear-gradient(135deg, #000000 0%, var(--ocean-blue) 100%);
+color: var(--light);
+border: 1px solid var(--accent);
+}
+.btn-primary:hover {
+background: linear-gradient(135deg, var(--ocean-blue) 0%, #000000 100%);
+box-shadow: 0 0 15px rgba(30, 144, 255, 0.7);
+}
+.btn-accent {
+background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+color: var(--dark);
+}
+.btn-accent:hover {
+background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent) 100%);
+box-shadow: 0 0 15px rgba(30, 144, 255, 0.7);
+}
+.btn-success {
+background: linear-gradient(135deg, var(--success) 0%, #20c997 100%);
+color: var(--light);
+}
+.btn-success:hover {
+background: linear-gradient(135deg, #20c997 0%, var(--success) 100%);
+box-shadow: 0 0 15px rgba(40, 167, 69, 0.7);
+}
+/* Output Styles */
+.output {
+margin-top: 30px;
+padding: 20px;
+background: rgba(0, 0, 0, 0.7);
+border-radius: 10px;
+border: 1px solid var(--accent);
+max-height: 500px;
+overflow-y: auto;
+}
+/* Table Styles - Updated with Ocean Blue Theme */
+.league-table {
+width: 100%;
+border-collapse: collapse;
+margin: 15px 0;
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+border-radius: 10px;
+overflow: hidden;
+table-layout: fixed;
+background: linear-gradient(135deg, #000000 0%, var(--ocean-blue) 100%);
+border: 1px solid var(--accent-light);
+}
+.league-table th {
+background: linear-gradient(135deg, #000000 0%, var(--ocean-blue) 50%, #000000 100%);
+color: var(--accent-light);
+text-align: center;
+padding: 16px 10px;
+font-size: 16px;
+font-weight: bold;
+text-transform: uppercase;
+letter-spacing: 1px;
+border: 1px solid var(--accent-light);
+}
+.league-table td {
+text-align: center;
+padding: 14px 10px;
+font-size: 14px;
+color: var(--accent-light);
+border: 1px solid var(--accent-light);
+transition: all 0.3s ease;
+word-wrap: break-word;
+}
+.league-table th:nth-child(1),
+.league-table td:nth-child(1) {
+width: 25%;
+}
+.league-table th:nth-child(2),
+.league-table td:nth-child(2) {
+width: 55%;
+}
+.league-table th:nth-child(3),
+.league-table td:nth-child(3) {
+width: 20%;
+}
+.league-name {
+background: linear-gradient(135deg, #000000 0%, var(--ocean-blue) 100%);
+color: var(--accent-light);
+text-align: center;
+padding: 12px;
+font-size: 18px;
+font-weight: bold;
+text-transform: uppercase;
+letter-spacing: 1px;
+}
+.league-table tr:nth-child(even) {
+background-color: rgba(0, 0, 0, 0.6);
+}
+.league-table tr:nth-child(odd) {
+background-color: rgba(30, 58, 138, 0.4);
+}
+.league-table tr:hover {
+background-color: rgba(30, 144, 255, 0.2);
+}
+.league-table tr:hover td {
+color: var(--light);
+font-weight: bold;
+}
+/* Marquee Styles */
+.marquee-container {
+overflow: hidden;
+background: linear-gradient(90deg, #000000 0%, var(--ocean-blue) 100%);
+border-radius: 10px;
+padding: 15px 0;
+margin: 20px 0;
+position: relative;
+box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+border: 1px solid var(--accent);
+}
+.marquee-container::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M0,0 L100,100" stroke="%231E90FF" stroke-width="0.5" opacity="0.2"/><path d="M0,30 L100,130" stroke="%231E90FF" stroke-width="0.5" opacity="0.2"/><path d="M0,60 L100,160" stroke="%231E90FF" stroke-width="0.5" opacity="0.2"/><path d="M0,90 L100,190" stroke="%231E90FF" stroke-width="0.5" opacity="0.2"/></svg>');
+}
+.marquee {
+white-space: nowrap;
+display: flex;
+animation: marquee 25s linear infinite;
+}
+.marquee p {
+display: inline-block;
+padding-right: 50px;
+font-size: 1.2rem;
+font-weight: bold;
+color: var(--accent-light);
+text-shadow: 0 0 5px rgba(30, 144, 255, 0.5);
+}
+/* Modal Styles */
+.modal {
+display: none;
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: rgba(0, 0, 0, 0.8);
+z-index: 2000;
+justify-content: center;
+align-items: center;
+}
+.modal-content {
+background: linear-gradient(135deg, #000000 0%, var(--ocean-blue) 100%);
+padding: 30px;
+border-radius: 15px;
+width: 90%;
+max-width: 800px;
+max-height: 80vh;
+overflow-y: auto;
+box-shadow: 0 0 30px rgba(30, 144, 255, 0.5);
+position: relative;
+border: 2px solid var(--accent);
+}
+.close-modal {
+position: absolute;
+top: 15px;
+right: 15px;
+font-size: 1.5rem;
+color: var(--accent);
+cursor: pointer;
+transition: all 0.3s ease;
+}
+.close-modal:hover {
+transform: rotate(90deg);
+color: var(--light);
+}
+.code-container {
+background: rgba(0, 0, 0, 0.3);
+padding: 20px;
+border-radius: 10px;
+margin-top: 20px;
+overflow-x: auto;
+}
+pre {
+color: var(--accent-light);
+white-space: pre-wrap;
+font-family: 'Courier New', monospace;
+}
+/* Footer */
+.footer {
+text-align: center;
+margin-top: 50px;
+padding: 30px;
+color: var(--accent);
+font-size: 0.9rem;
+opacity: 0.8;
+background: rgba(0, 0, 0, 0.7);
+border-top: 1px solid rgba(30, 144, 255, 0.3);
+}
+/* Animations */
+@keyframes marquee {
+0% { transform: translateX(100%); }
+100% { transform: translateX(-100%); }
+}
+.meteor {
+position: absolute;
+width: 2px;
+height: 2px;
+background: var(--light);
+border-radius: 50%;
+box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.8);
+opacity: 0;
+z-index: 10;
+}
+@keyframes meteor {
+0% {
+opacity: 1;
+top: -50px;
+right: -50px;
+}
+100% {
+opacity: 0;
+top: 100px;
+right: 1000px;
+}
+}
+/* Responsive Design */
+@media (max-width: 992px) {
+.sidebar {
+width: 200px;
+}
+.content {
+margin-left: 200px;
+}
+.dashboard-cards {
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+.banner-slider {
+height: 300px;
+}
+.league-table th:nth-child(1),
+.league-table td:nth-child(1) {
+width: 30%;
+}
+.league-table th:nth-child(2),
+.league-table td:nth-child(2) {
+width: 50%;
+}
+.league-table th:nth-child(3),
+.league-table td:nth-child(3) {
+width: 20%;
+}
+}
+@media (max-width: 768px) {
+.sidebar {
+width: 100%;
+height: auto;
+padding: 20px;
+position: relative;
+}
+.content {
+margin-left: 0;
+}
+.btn-group {
+flex-direction: column;
+}
+.btn {
+width: 100%;
+justify-content: center;
+}
+.banner-slider {
+height: 250px;
+}
+.banner-nav-btn {
+width: 40px;
+height: 40px;
+font-size: 16px;
+}
+.league-table {
+font-size: 12px;
+}
+.league-table th,
+.league-table td {
+padding: 10px 5px;
+}
+.league-table th:nth-child(1),
+.league-table td:nth-child(1) {
+width: 35%;
+}
+.league-table th:nth-child(2),
+.league-table td:nth-child(2) {
+width: 45%;
+}
+.league-table th:nth-child(3),
+.league-table td:nth-child(3) {
+width: 20%;
+}
+}
+@media (max-width: 480px) {
+.logo h1 {
+font-size: 1.5rem;
+}
+.section {
+padding: 15px;
+}
+.section h2 {
+font-size: 1.5rem;
+}
+.card {
+padding: 15px;
+}
+.card i {
+font-size: 30px;
+}
+.banner-title {
+font-size: 20px;
+}
+.banner-slider {
+height: 200px;
+}
+.banner-nav-btn {
+width: 35px;
+height: 35px;
+}
+.league-table {
+font-size: 10px;
+}
+.league-table th,
+.league-table td {
+padding: 8px 3px;
+}
+.league-table th:nth-child(1),
+.league-table td:nth-child(1) {
+width: 40%;
+}
+.league-table th:nth-child(2),
+.league-table td:nth-child(2) {
+width: 40%;
+}
+.league-table th:nth-child(3),
+.league-table td:nth-child(3) {
+width: 20%;
+}
+}
+</style>
+</head>
+<body>
+<!-- Header -->
+<header class="header">
+<div class="container">
+<div class="header-content">
+<div class="logo">
+<h1>BANDAR80 <span>PREDIKSI BOLA TERPERCAYA</span></h1>
+</div>
+</div>
+</div>
+</header>
+<!-- Sidebar -->
+<div class="sidebar">
+<div class="logo-sidebar">
+<h2>BANDAR80</h2>
+</div>
+<nav>
+<ul>
+<li><a href="#" class="menu-item active" onclick="showSection('dashboard')"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+<li><a href="#" class="menu-item" onclick="showSection('prediksiBola')"><i class="fas fa-futbol"></i> Prediksi Bola</a></li>
+<li><a href="#" class="menu-item" onclick="showSection('pengisianTeks')"><i class="fas fa-edit"></i> Pengisian Teks Bola</a></li>
+</ul>
+</nav>
+</div>
+
+<!-- Main Content -->
+<main class="content">
+<!-- Bagian Dashboard Utama -->
+<section id="dashboard" class="section">
+<h2>Selamat Datang di Dashboard BANDAR80</h2>
+<p>Dashboard prediksi bola terupdate dengan analisis akurat untuk membantu Anda meraih kemenangan.</p>
+<div class="dashboard-cards">
+<div class="card">
+<i class="fas fa-futbol"></i>
+<h3>Prediksi Hari Ini</h3>
+<p>27</p>
+</div>
+<div class="card">
+<i class="fas fa-trophy"></i>
+<h3>Akurasi</h3>
+<p>85%</p>
+</div>
+<div class="card">
+<i class="fas fa-users"></i>
+<h3>Pengguna Aktif</h3>
+<p>1,248</p>
+</div>
+<div class="card">
+<i class="fas fa-chart-line"></i>
+<h3>Peningkatan</h3>
+<p>12%</p>
+</div>
+</div>
+<!-- Bagian Banner Slider -->
+<div class="banner-slider-container">
+<div class="banner-header">
+<h3 class="banner-title">Promo Spesial BANDAR80</h3>
+<div class="banner-dots" id="bannerDots">
+<span class="banner-dot active" data-index="0"></span>
+<span class="banner-dot" data-index="1"></span>
+<span class="banner-dot" data-index="2"></span>
+<span class="banner-dot" data-index="3"></span>
+<span class="banner-dot" data-index="4"></span>
+</div>
+</div>
+<div class="banner-slider">
+<div class="banner-slides" id="bannerSlides">
+<div class="banner-slide">
+<img src="https://i.postimg.cc/pdD20SCH/y1.jpg" alt="Promo 1">
+</div>
+<div class="banner-slide">
+<img src="https://i.postimg.cc/52z10rZ6/y2.jpg" alt="Promo 2">
+</div>
+<div class="banner-slide">
+<img src="https://i.postimg.cc/rpCkGrVj/y3.jpg" alt="Promo 3">
+</div>
+<div class="banner-slide">
+<img src="https://i.postimg.cc/B6SGmntD/y4.jpg" alt="Promo 4">
+</div>
+<div class="banner-slide">
+<img src="https://i.postimg.cc/cCjy17hF/y5.jpg" alt="Promo 5">
+</div>
+</div>
+<div class="banner-nav">
+<button class="banner-nav-btn" id="prevBtn">
+<i class="fas fa-chevron-left"></i>
+</button>
+<button class="banner-nav-btn" id="nextBtn">
+<i class="fas fa-chevron-right"></i>
+</button>
+</div>
+</div>
+</div>
+<div class="marquee-container">
+<div class="marquee">
+<p⚽️ Tunggu apa lagi? daftar di BANDAR80 dan nikmati pengalaman taruhan yang seru dengan peluang besar! ⚽️ Prediksi Bola terupdate! ⚽️ Jangan Lewatkan Promo Di BANDAR80! ⚽️</p>
+</div>
+</div>
+</section>
+
+<!-- Bagian Prediksi Bola -->
+<section id="prediksiBola" class="section" style="display:none;">
+<h2>Prediksi Bola</h2>
+<p>Masukkan data prediksi bola Anda di bawah ini untuk menghasilkan tabel prediksi yang elegan.</p>
+<div class="form-container">
+<textarea id="inputData" placeholder="Masukkan prediksi bola dengan format:
+COLOMBIA PRIMERA B
+
+16/09 04:00 WIB Deportes Quindio vs Leones FC 1-0
+16/09 06:05 WIB Barranquilla FC vs Cucuta Deportivo 2-0
+16/09 08:10 WIB Patriotas Boyaca vs Real Cartagena 1-2
+
+PARAGUAY INTERMEDIA DIVISION
+
+16/09 02:30 WIB Club Guarani de Fram vs Sol de America 1-0"></textarea>
+<div class="btn-group">
+<button class="btn btn-primary" onclick="generateTable()"><i class="fas fa-table"></i> Generate Tabel</button>
+<button class="btn btn-accent" onclick="showHtmlCode()"><i class="fas fa-code"></i> Tampilkan Kode HTML</button>
+<button class="btn btn-success" onclick="copyHtmlCode()"><i class="fas fa-copy"></i> Salin Kode HTML</button>
+</div>
+</div>
+<div id="outputTable" class="output"></div>
+<pre id="htmlCode" style="display:none; background:#333; color:#fff; padding:20px; border-radius:10px; margin-top:20px;"></pre>
+</section>
+
+<!-- Bagian Pengisian Teks Bola -->
+<section id="pengisianTeks" class="section" style="display:none;">
+<h2>Pengisian Jadwal Pertandingan Sepak Bola</h2>
+<p>Masukkan jadwal pertandingan sepak bola dengan format yang benar untuk menghasilkan tampilan yang rapi.</p>
+<div class="form-container">
+<textarea id="jadwalInput" placeholder="Masukkan jadwal pertandingan (pisahkan liga dan pertandingan dengan baris kosong)"></textarea>
+<div class="btn-group">
+<button class="btn btn-primary" onclick="prosesInput()"><i class="fas fa-cog"></i> Proses Jadwal</button>
+<button class="btn btn-success" onclick="copyToClipboard()"><i class="fas fa-copy"></i> Salin Hasil</button>
+</div>
+</div>
+<div id="output" class="output"></div>
+</section>
+</main>
+<!-- Modal untuk menampilkan HTML code -->
+<div class="modal" id="html-modal">
+<div class="modal-content">
+<span class="close-modal" id="close-modal">&times;</span>
+<h3><i class="fas fa-code"></i> Kode HTML Prediksi</h3>
+<div class="code-container">
+<pre id="modal-html-code"></pre>
+</div>
+<button class="btn btn-accent" id="copy-code-btn"><i class="fas fa-copy"></i> Salin Kode</button>
+</div>
+</div>
+<!-- Footer -->
+<footer class="footer">
+<div class="container">
+<p>© 2025 PrediksiBola BANDAR80 - Semua Prediksi Bola Terupdate Setiap Harinya</p>
+</div>
+</footer>
+
+<script>
+// Fungsi untuk navigasi menu
+function showSection(sectionId) {
+var sections = document.querySelectorAll('.section');
+sections.forEach(function(section) {
+section.style.display = 'none';
+});
+
+var selectedSection = document.getElementById(sectionId);
+selectedSection.style.display = 'block';
+// Update menu aktif
+var menuItems = document.querySelectorAll('.menu-item');
+menuItems.forEach(function(item) {
+item.classList.remove('active');
+});
+// Menambahkan kelas aktif ke menu yang diklik
+var activeMenu = document.querySelector(`a[onclick="showSection('${sectionId}')"]`);
+if (activeMenu) {
+activeMenu.classList.add('active');
+}
+}
+
+// Inisialisasi halaman dashboard
+showSection('dashboard');
+// Fungsi untuk efek meteor
+function createMeteor() {
+const container = document.querySelector('.banner-slider-container');
+if (!container) return;
+const meteor = document.createElement('div');
+meteor.classList.add('meteor');
+// Posisi acak di atas container
+const posX = Math.random() * container.offsetWidth;
+meteor.style.left = `${posX}px`;
+meteor.style.top = '0px';
+// Animasi meteor
+meteor.style.animation = `meteor ${(Math.random() * 1) + 0.5}s linear`;
+container.appendChild(meteor);
+// Hapus elemen setelah animasi selesai
+setTimeout(() => {
+if (meteor.parentNode) {
+meteor.remove();
+}
+}, 2000);
+}
+// Jalankan efek meteor setiap 500ms
+setInterval(createMeteor, 500);
+// Banner Slider Logic
+let currentSlide = 0;
+const totalSlides = 5;
+const slideInterval = 12000; // 12 detik
+const bannerSlides = document.getElementById('bannerSlides');
+const dots = document.querySelectorAll('.banner-dot');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+// Fungsi untuk mengubah slide
+function goToSlide(slideIndex) {
+currentSlide = slideIndex;
+bannerSlides.style.transform = `translateX(-${currentSlide * 20}%)`;
+// Update dots
+dots.forEach(dot => dot.classList.remove('active'));
+dots[currentSlide].classList.add('active');
+}
+// Fungsi untuk slide berikutnya
+function nextSlide() {
+currentSlide = (currentSlide + 1) % totalSlides;
+goToSlide(currentSlide);
+}
+// Fungsi untuk slide sebelumnya
+function prevSlide() {
+currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+goToSlide(currentSlide);
+}
+// Event listeners untuk tombol navigasi
+prevBtn.addEventListener('click', prevSlide);
+nextBtn.addEventListener('click', nextSlide);
+// Event listeners untuk dots
+dots.forEach(dot => {
+dot.addEventListener('click', function() {
+const slideIndex = parseInt(this.getAttribute('data-index'));
+goToSlide(slideIndex);
+});
+});
+// Auto slide
+let slideTimer = setInterval(nextSlide, slideInterval);
+// Reset timer saat interaksi manual
+function resetTimer() {
+clearInterval(slideTimer);
+slideTimer = setInterval(nextSlide, slideInterval);
+}
+prevBtn.addEventListener('click', resetTimer);
+nextBtn.addEventListener('click', resetTimer);
+dots.forEach(dot => {
+dot.addEventListener('click', resetTimer);
+});
+// Fungsi generate tabel prediksi
+function generateTable() {
+let input = document.getElementById("inputData").value.trim();
+if (!input) {
+alert("Masukkan data prediksi terlebih dahulu!");
+return;
+}
+let lines = input.split("\n").filter(line => line.trim() !== "");
+let tableHtml = "";
+let currentLeague = "";
+
+for (let i = 0; i < lines.length; i++) {
+let line = lines[i].trim();
+// Deteksi apakah baris ini adalah nama liga
+if (!line.includes("vs") && !line.includes("VS") && line.length > 0 && !line.match(/^\d{2}\/\d{2} \d{2}:\d{2} WIB/)) {
+if (currentLeague) {
+tableHtml += "</tbody></table>";
+}
+currentLeague = line;
+tableHtml += `
+<div class="table-container">
+<table class="league-table">
+<tr><th colspan="3" class="league-name">${currentLeague}</th></tr>
+<tr>
+<th>Tanggal & Waktu</th>
+<th>Pertandingan</th>
+<th>Skor</th>
+</tr>
+<tbody>
+`;
+} else {
+// Deteksi apakah baris ini adalah pertandingan
+let matchPattern = /^(\d{2}\/\d{2} \d{2}:\d{2} WIB)\s+(.+?)\s+[vV][sS]\s+(.+?)\s+(\d+-\d+)$/;
+let match = line.match(matchPattern);
+if (match) {
+let date = match[1];
+let team1 = match[2].trim();
+let team2 = match[3].trim();
+let score = match[4].replace("-", " : ");
+tableHtml += `
+<tr>
+<td>${date}</td>
+<td>${team1} VS ${team2}</td>
+<td>${score}</td>
+</tr>
+`;
+}
+}
+}
+
+if (currentLeague) {
+tableHtml += "</tbody></table></div>";
+}
+document.getElementById("outputTable").innerHTML = tableHtml;
+document.getElementById("htmlCode").style.display = "none";
+}
+function showHtmlCode() {
+// Pastikan tabel sudah digenerate
+if (!document.getElementById("outputTable").innerHTML) {
+alert("Generate tabel terlebih dahulu sebelum melihat kode HTML!");
+return;
+}
+const currentDate = new Date();
+const daysOfWeek = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+const monthsOfYear = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+const dayOfWeek = daysOfWeek[currentDate.getDay()];
+const day = currentDate.getDate().toString().padStart(2, '0');
+const month = monthsOfYear[currentDate.getMonth()];
+const year = currentDate.getFullYear();
+const formattedDate = `${dayOfWeek}, ${day} ${month} ${year}`;
+let tableContent = document.getElementById("outputTable").innerHTML;
+const htmlContent = `<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prediksi Bola - ${formattedDate}</title>
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+body {
+background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+color: #fff;
+padding: 20px;
+overflow-x: hidden;
+}
+.container {
+max-width: 1200px;
+margin: 0 auto;
+}
+.header {
+text-align: center;
+margin-bottom: 25px;
+padding: 20px;
+background: linear-gradient(90deg, #000000 0%, #1E3A8A 50%, #000000 100%);
+border-radius: 10px;
+box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+position: relative;
+overflow: hidden;
+border: 1px solid #1E90FF;
+}
+.header::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="%231E90FF"/><circle cx="50" cy="40" r="1" fill="%231E90FF"/><circle cx="80" cy="10" r="1.5" fill="%231E90FF"/><circle cx="10" cy="70" r="1" fill="%231E90FF"/><circle cx="40" cy="90" r="2" fill="%231E90FF"/><circle cx="70" cy="60" r="1.5" fill="%231E90FF"/><circle cx="90" cy="80" r="1" fill="%231E90FF"/></svg>');
+opacity: 0.3;
+}
+.date {
+font-size: 1.8rem;
+font-weight: bold;
+color: #87CEEB;
+margin-bottom: 10px;
+text-shadow: 0 0 10px rgba(135, 206, 235, 0.5);
+}
+h1 {
+font-size: 2.5rem;
+margin-bottom: 15px;
+color: #1E90FF;
+text-shadow: 0 0 10px rgba(30, 144, 255, 0.5);
+}
+/* Marquee dengan animasi meteor */
+.marquee-container {
+overflow: hidden;
+background: linear-gradient(90deg, #000000 0%, #1E3A8A 100%);
+border-radius: 8px;
+padding: 15px 0;
+margin-bottom: 25px;
+position: relative;
+box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+border: 1px solid #1E90FF;
+}
+.marquee-container::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M0,0 L100,100" stroke="%231E90FF" stroke-width="0.5" opacity="0.2"/><path d="M0,30 L100,130" stroke="%231E90FF" stroke-width="0.5" opacity="0.2"/><path d="M0,60 L100,160" stroke="%231E90FF" stroke-width="0.5" opacity="0.2"/><path d="M0,90 L100,190" stroke="%231E90FF" stroke-width="0.5" opacity="0.2"/></svg>');
+}
+.marquee {
+white-space: nowrap;
+display: flex;
+animation: marquee 25s linear infinite;
+position: relative;
+}
+.marquee p {
+display: inline-block;
+padding-right: 50px;
+font-size: 1.2rem;
+font-weight: bold;
+color: #87CEEB;
+text-shadow: 0 0 5px rgba(135, 206, 235, 0.5);
+position: relative;
+}
+/* Animasi meteor */
+.meteor {
+position: absolute;
+width: 3px;
+height: 3px;
+background: #fff;
+border-radius: 50%;
+box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.8);
+opacity: 0;
+z-index: 10;
+}
+@keyframes meteor {
+0% {
+opacity: 1;
+top: -50px;
+right: -50px;
+}
+100% {
+opacity: 0;
+top: 100px;
+right: 1000px;
+}
+}
+@keyframes marquee {
+0% { transform: translateX(100%); }
+100% { transform: translateX(-100%); }
+}
+/* Styling untuk tabel */
+.league-table {
+width: 100%;
+margin: 20px auto;
+border-collapse: collapse;
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+border-radius: 10px;
+background: linear-gradient(135deg, #000000 0%, #1E3A8A 100%);
+overflow: hidden;
+border: 1px solid #87CEEB;
+table-layout: fixed;
+}
+.league-table th {
+background: linear-gradient(135deg, #000000 0%, #1E3A8A 50%, #000000 100%);
+color: #87CEEB;
+text-align: center;
+padding: 16px 10px;
+font-size: 16px;
+font-weight: bold;
+text-transform: uppercase;
+letter-spacing: 1px;
+border: 1px solid #87CEEB;
+position: relative;
+overflow: hidden;
+}
+.league-table th::after {
+content: '';
+position: absolute;
+top: -50%;
+left: -50%;
+width: 200%;
+height: 200%;
+background: linear-gradient(rgba(135, 206, 235, 0.1), transparent);
+transform: rotate(45deg);
+animation: shine 3s infinite;
+}
+@keyframes shine {
+0% { transform: translateX(-100%) rotate(45deg); }
+100% { transform: translateX(100%) rotate(45deg); }
+}
+.league-table td {
+text-align: center;
+padding: 14px 10px;
+font-size: 14px;
+color: #87CEEB;
+border: 1px solid #87CEEB;
+transition: all 0.3s ease;
+word-wrap: break-word;
+}
+/* Menentukan lebar kolom yang konsisten */
+.league-table th:nth-child(1),
+.league-table td:nth-child(1) {
+width: 25%; /* Kolom tanggal & waktu */
+}
+.league-table th:nth-child(2),
+.league-table td:nth-child(2) {
+width: 55%; /* Kolom pertandingan */
+}
+.league-table th:nth-child(3),
+.league-table td:nth-child(3) {
+width: 20%; /* Kolom skor */
+}
+.league-name {
+background: linear-gradient(135deg, #000000 0%, #1E3A8A 100%);
+color: #87CEEB;
+text-align: center;
+padding: 12px;
+font-size: 18px;
+font-weight: bold;
+text-transform: uppercase;
+letter-spacing: 1px;
+}
+/* Warna baris */
+.league-table tr:nth-child(even) {
+background-color: rgba(0, 0, 0, 0.6);
+}
+.league-table tr:nth-child(odd) {
+background-color: rgba(30, 58, 138, 0.4);
+}
+/* Efek hover */
+.league-table tr:hover {
+background-color: rgba(30, 144, 255, 0.2);
+}
+.league-table tr:hover td {
+color: #FFFFFF;
+font-weight: bold;
+text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+/* Responsivitas mobile */
+@media (max-width: 768px) {
+.header {
+padding: 15px;
+}
+.date {
+font-size: 1.4rem;
+}
+h1 {
+font-size: 1.8rem;
+}
+.league-table {
+width: 100%;
+}
+.league-table th,
+.league-table td {
+padding: 10px 5px;
+font-size: 12px;
+}
+.league-name {
+font-size: 16px;
+}
+.marquee p {
+font-size: 14px;
+}
+/* Responsive table adjustments */
+.league-table th:nth-child(1),
+.league-table td:nth-child(1) {
+width: 30%;
+}
+.league-table th:nth-child(2),
+.league-table td:nth-child(2) {
+width: 50%;
+}
+.league-table th:nth-child(3),
+.league-table td:nth-child(3) {
+width: 20%;
+}
+}
+@media (max-width: 480px) {
+.date {
+font-size: 1.2rem;
+}
+h1 {
+font-size: 1.5rem;
+}
+.league-table th,
+.league-table td {
+padding: 8px 3px;
+font-size: 11px;
+}
+.league-name {
+font-size: 14px;
+}
+.marquee p {
+font-size: 12px;
+}
+/* Responsive table adjustments untuk mobile kecil */
+.league-table th:nth-child(1),
+.league-table td:nth-child(1) {
+width: 35%;
+}
+.league-table th:nth-child(2),
+.league-table td:nth-child(2) {
+width: 45%;
+}
+.league-table th:nth-child(3),
+.league-table td:nth-child(3) {
+width: 20%;
+}
+}
+.footer {
+text-align: center;
+margin-top: 30px;
+padding: 20px;
+color: #1E90FF;
+font-size: 0.9rem;
+opacity: 0.8;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<div class="date">${formattedDate}</div>
+<h1>PREDIKSI BOLA TERUPDATE BANDAR80</h1>
+</div>
+<div class="marquee-container" id="marqueeContainer">
+<div class="marquee">
+<p>⚽️ Tunggu apa lagi? daftar di BANDAR80 dan nikmati pengalaman taruhan yang seru dengan peluang besar! ⚽️ Prediksi Bola terupdate! ⚽️ Jangan Lewatkan Promo Di BANDAR80! ⚽️</p>
+</div>
+</div>
+${tableContent}
+<div class="footer">
+© 2025 PrediksiBola BANDAR80 - Semua Prediksi Bola Terupdate Setiap Harinya
+</div>
+</div>
+
+<script>
+// Fungsi untuk membuat efek meteor
+function createMeteor() {
+const container = document.getElementById('marqueeContainer');
+if (!container) return;
+const meteor = document.createElement('div');
+meteor.classList.add('meteor');
+// Posisi acak
+const posX = Math.random() * container.offsetWidth;
+meteor.style.left = posX + 'px';
+meteor.style.top = '0px';
+// Animasi meteor
+meteor.style.animation = 'meteor ' + (Math.random() * 1 + 0.5) + 's linear';
+container.appendChild(meteor);
+// Hapus elemen setelah animasi selesai
+setTimeout(() => {
+if (meteor.parentNode) {
+meteor.remove();
+}
+}, 2000);
+}
+// Jalankan efek meteor setiap 500ms
+setInterval(createMeteor, 500);
+// Tambahkan beberapa meteor saat halaman dimuat
+for (let i = 0; i < 5; i++) {
+setTimeout(createMeteor, i * 300);
+}
+<\/script>
+</body>
+</html>`;
+document.getElementById("htmlCode").style.display = "block";
+document.getElementById("htmlCode").textContent = htmlContent;
+// Tampilkan modal dengan kode HTML
+document.getElementById("modal-html-code").textContent = htmlContent;
+document.getElementById("html-modal").style.display = "flex";
+}
+// Fungsi untuk menyalin kode HTML
+function copyHtmlCode() {
+let htmlContent = document.getElementById("htmlCode").textContent;
+if (!htmlContent) {
+alert("Generate tabel dan tampilkan kode HTML terlebih dahulu sebelum menyalin!");
+return;
+}
+navigator.clipboard.writeText(htmlContent)
+.then(() => {
+alert("Kode HTML telah disalin ke clipboard!");
+})
+.catch(err => {
+console.error('Gagal menyalin teks: ', err);
+// Fallback untuk browser yang tidak mendukung clipboard API
+const textArea = document.createElement('textarea');
+textArea.value = htmlContent;
+document.body.appendChild(textArea);
+textArea.select();
+document.execCommand('copy');
+document.body.removeChild(textArea);
+alert("Kode HTML telah disalin ke clipboard!");
+});
+}
+// Fungsi untuk memproses input jadwal
+function prosesInput() {
+var input = document.getElementById('jadwalInput').value.trim();
+if (input === "") {
+alert("Harap lengkapi kolom input!");
+return;
+}
+var ligaArray = input.split(/\n{2,}/);
+var outputHTML = '';
+ligaArray.forEach(function(ligaText) {
+var lines = ligaText.trim().split('\n');
+var namaLiga = lines[0].trim();
+var jadwal = lines.slice(1);
+outputHTML += `<div class="liga" style="font-weight: bold; font-size: 26px; text-transform: uppercase; margin-top: 20px; padding: 10px 0; border-bottom: 2px solid #1E90FF; color: #1E90FF;">${namaLiga}</div><div class="pertandingan" style="display: flex; flex-direction: column; align-items: center; font-size: 18px; color: #87CEEB; margin-top: 10px;">`;
+jadwal.forEach(match => {
+match = match.replace(/\bvs\b/gi, 'VS');
+match = match.replace(/(\d+)\s*-\s*(\d+)/g, '$1 : $2');
+outputHTML += `<div style="background: #000; padding: 10px 15px; margin: 5px 0; border-radius: 5px; width: 50%; text-align: center; border: 1px solid #1E90FF;">${match}</div>`;
+});
+outputHTML += `</div><br>`;
+});
+document.getElementById('output').innerHTML = outputHTML;
+}
+// Fungsi untuk menyalin hasil ke clipboard
+function copyToClipboard() {
+var result = document.getElementById('output').innerText;
+if (result) {
+navigator.clipboard.writeText(result)
+.then(() => {
+alert("Hasil berhasil disalin ke clipboard!");
+})
+.catch(err => {
+console.error('Gagal menyalin teks: ', err);
+// Fallback untuk browser yang tidak mendukung clipboard API
+const textArea = document.createElement('textarea');
+textArea.value = result;
+document.body.appendChild(textArea);
+textArea.select();
+document.execCommand('copy');
+document.body.removeChild(textArea);
+alert("Hasil berhasil disalin ke clipboard!");
+});
+} else {
+alert("Tidak ada hasil untuk disalin. Proses jadwal terlebih dahulu.");
+}
+}
+// Event listener untuk modal
+document.getElementById("close-modal").addEventListener("click", function() {
+document.getElementById("html-modal").style.display = "none";
+});
+document.getElementById("copy-code-btn").addEventListener("click", function() {
+let code = document.getElementById("modal-html-code").textContent;
+navigator.clipboard.writeText(code)
+.then(() => {
+alert("Kode HTML telah disalin!");
+document.getElementById("html-modal").style.display = "none";
+})
+.catch(err => {
+console.error('Gagal menyalin teks: ', err);
+// Fallback untuk browser yang tidak mendukung clipboard API
+const textArea = document.createElement('textarea');
+textArea.value = code;
+document.body.appendChild(textArea);
+textArea.select();
+document.execCommand('copy');
+document.body.removeChild(textArea);
+alert("Kode HTML telah disalin!");
+document.getElementById("html-modal").style.display = "none";
+});
+});
+// Tambahkan beberapa meteor saat halaman dimuat
+for (let i = 0; i < 5; i++) {
+setTimeout(createMeteor, i * 300);
+}
+// Tutup modal jika diklik di luar area konten
+window.addEventListener('click', function(event) {
+const modal = document.getElementById('html-modal');
+if (event.target === modal) {
+modal.style.display = 'none';
+}
+});
+</script>
+</body>
+</html>
